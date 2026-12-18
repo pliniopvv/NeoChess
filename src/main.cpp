@@ -5,6 +5,8 @@
 #include "imgui.h"
 #include <vector>
 
+#include "functions.hpp"
+
 const Color MARROM_DESERTO = { 184, 158, 146, 255 };
 
 int main(int argc, char **argv) {
@@ -27,6 +29,8 @@ int main(int argc, char **argv) {
 
             std::string game_version = "NeoChess v1.0";
             DrawText(game_version.c_str(), W - (MeasureText(game_version.c_str(), 15)+5), H - 20, 15, RED);
+
+            ShowMessageDialog("Bom dia", "Teste de tela!");
 
         // EndMode2D();
         EndDrawing();

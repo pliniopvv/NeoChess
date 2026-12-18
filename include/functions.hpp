@@ -1,0 +1,1 @@
+void ShowMessageDialog(const char* title, const char* msg);
