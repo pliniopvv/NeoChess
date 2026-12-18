@@ -1,11 +1,15 @@
 #include <iostream>
 #include <string>
 #include "raylib.h"
-#include "rlImGui.h"
-#include "imgui.h"
 #include <vector>
 
+#include "imgui.h"
+#include "rlImGui.h"
+
+#include <ecs.hpp/ecs.hpp>
+
 #include "functions.hpp"
+#include "types.hpp"
 
 const Color MARROM_DESERTO = { 184, 158, 146, 255 };
 
@@ -21,17 +25,31 @@ int main(int argc, char **argv) {
     // camera.offset = { W / 2.0f, H / 2.0f };
     // camera.zoom = 1.0f;
 
+    MakeTown(
+        Circle(Vector2(400, 280), 25),
+        "The Moon"
+    );
+    MakeHuman(
+        "Player",
+        Circle(Vector2(400,280), 20),
+        5,
+        Authority::MY
+    );
+
     while (!WindowShouldClose()) {
         BeginDrawing();
         // BeginMode2D(camera);
 
             ClearBackground(MARROM_DESERTO);
 
-            std::string game_version = "NeoChess v1.0";
-            DrawText(game_version.c_str(), W - (MeasureText(game_version.c_str(), 15)+5), H - 20, 15, RED);
+            // Systems
+            SystemPlotTown();
+            SystemPlotHumans();
+            SystemMovimentHumans();
 
-            ShowMessageDialog("Bom dia", "Teste de tela!");
+            // ShowMessageDialog("Bom dia", "Teste de tela!");
 
+            DrawVersion(W,H);
         // EndMode2D();
         EndDrawing();
     }
